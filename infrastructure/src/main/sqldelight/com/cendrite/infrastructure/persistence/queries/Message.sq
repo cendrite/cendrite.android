@@ -1,0 +1,28 @@
+exists:
+SELECT EXISTS (SELECT 1 FROM message WHERE id = ?);
+
+get:
+SELECT * FROM message WHERE chat_id = ? AND id = ?;
+
+getPage:
+SELECT * FROM message WHERE chat_id = :chatId ORDER BY timestamp DESC, rowid DESC LIMIT :take OFFSET :skip;
+
+getOldestWithStatus:
+SELECT * FROM message WHERE delivery_status = ? ORDER BY timestamp, rowid LIMIT 1;
+
+save:
+INSERT INTO message (id, chat_id, message_token, sender_id, sender_name, content, delivery_status, timestamp)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+ON CONFLICT (id) DO UPDATE SET
+    message_token = excluded.message_token,
+    sender_id = excluded.sender_id,
+    sender_name = excluded.sender_name,
+    content = excluded.content,
+    delivery_status = excluded.delivery_status,
+    timestamp = excluded.timestamp;
+
+setDeliveryStatus:
+UPDATE message SET delivery_status = ? WHERE id = ?;
+
+setDeliveryStatusInChat:
+UPDATE message SET delivery_status = :deliveryStatus WHERE chat_id = :chatId AND id IN :messageIds;

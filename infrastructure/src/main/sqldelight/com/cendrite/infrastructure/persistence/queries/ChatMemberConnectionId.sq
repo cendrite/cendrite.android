@@ -1,0 +1,9 @@
+getByMemberId:
+SELECT connection_id FROM chat_member_connection_id WHERE member_id = ? ORDER BY rowid;
+
+insert:
+INSERT OR IGNORE INTO chat_member_connection_id (member_id, connection_id)
+VALUES (?, ?);
+
+deleteByMemberId:
+DELETE FROM chat_member_connection_id WHERE member_id = ?;

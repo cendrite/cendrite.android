@@ -1,0 +1,17 @@
+getByChatId:
+SELECT * FROM chat_member WHERE chat_id = ? ORDER BY rowid;
+
+save:
+INSERT INTO chat_member (id, chat_id, privilege, user_tag, display_name, avatar_key)
+VALUES (?, ?, ?, ?, ?, ?)
+ON CONFLICT (id) DO UPDATE SET
+    privilege = excluded.privilege,
+    user_tag = excluded.user_tag,
+    display_name = excluded.display_name,
+    avatar_key = excluded.avatar_key;
+
+setPrivilege:
+UPDATE chat_member SET privilege = ? WHERE id = ?;
+
+delete:
+DELETE FROM chat_member WHERE id IN ?;
