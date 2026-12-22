@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.sqldelight)
 }
 
 android {
@@ -11,6 +12,7 @@ android {
 
     defaultConfig {
         minSdk = 29
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     compileOptions {
@@ -19,9 +21,27 @@ android {
     }
 }
 
+sqldelight {
+    databases {
+        create("CendriteDatabase") {
+            packageName = "com.cendrite.infrastructure.persistence"
+            dialect(libs.sqldelight.dialect)
+            deriveSchemaFromMigrations = true
+            verifyMigrations = true
+        }
+    }
+}
+
 dependencies {
     implementation(project(":application"))
+    implementation(libs.androidx.sqlite)
     implementation(libs.hilt.android)
+    implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.sqlcipher.android)
+    implementation(libs.sqldelight.android.driver)
     ksp(libs.hilt.compiler)
     testImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.test.junit)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.kotlinx.coroutines.test)
 }

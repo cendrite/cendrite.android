@@ -1,0 +1,21 @@
+CREATE TABLE user (
+    id TEXT NOT NULL PRIMARY KEY,
+    username TEXT NOT NULL UNIQUE,
+    user_tag TEXT NOT NULL UNIQUE,
+    avatar_key TEXT,
+    display_name TEXT
+);
+
+CREATE TABLE user_connection_id (
+    connection_id TEXT NOT NULL PRIMARY KEY,
+    user_id TEXT NOT NULL REFERENCES user(id) ON DELETE CASCADE
+);
+
+CREATE INDEX idx_user_connection_id_user_id ON user_connection_id(user_id);
+
+CREATE TABLE device (
+    id TEXT NOT NULL PRIMARY KEY,
+    connection_id TEXT NOT NULL UNIQUE,
+    private_key TEXT NOT NULL UNIQUE,
+    public_key TEXT NOT NULL UNIQUE
+);
