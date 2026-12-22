@@ -17,6 +17,7 @@ okhttp = "5.5.1"
 signalr = "11.0.1"
 navigation = "2.10.2"
 lifecycle = "2.11.1"
+splashscreen = "1.2.0"
 libsignal = "0.103.0"
 bip39 = "1.0.9"
 bouncycastle = "1.87"
@@ -55,6 +56,7 @@ libsignal-android = { group = "org.signal", name = "libsignal-android", version.
 bip39 = { group = "cash.z.ecc.android", name = "kotlin-bip39", version.ref = "bip39" }
 bouncycastle = { group = "org.bouncycastle", name = "bcprov-jdk18on", version.ref = "bouncycastle" }
 desugar-jdk-libs = { group = "com.android.tools", name = "desugar_jdk_libs", version.ref = "desugarJdkLibs" }
+androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "splashscreen" }
 androidx-test-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxTestJunit" }
 androidx-test-runner = { group = "androidx.test", name = "runner", version.ref = "androidxTestRunner" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
