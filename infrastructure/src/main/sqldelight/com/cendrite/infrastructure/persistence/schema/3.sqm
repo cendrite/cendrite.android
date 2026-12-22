@@ -1,0 +1,24 @@
+import kotlin.Boolean;
+
+CREATE TABLE outbox_event (
+    id TEXT NOT NULL PRIMARY KEY,
+    type TEXT NOT NULL,
+    content TEXT NOT NULL,
+    occurred_on INTEGER NOT NULL,
+    processed_on INTEGER,
+    error TEXT
+);
+
+CREATE INDEX idx_outbox_event_type_occurred_on ON outbox_event(type, occurred_on);
+
+CREATE TABLE inbox_message (
+    sequence INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    message_id TEXT NOT NULL UNIQUE,
+    sender_id TEXT NOT NULL,
+    content TEXT NOT NULL,
+    is_decrypted INTEGER AS Boolean NOT NULL,
+    received_at INTEGER NOT NULL,
+    next_attempt_at INTEGER NOT NULL,
+    attempts INTEGER NOT NULL,
+    group_id TEXT
+);
