@@ -58,6 +58,7 @@ dependencies {
     implementation(project(":presentation"))
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.core.splashscreen)
     implementation(libs.hilt.android)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
     ksp(libs.hilt.compiler)
