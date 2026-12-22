@@ -1,0 +1,9 @@
+get:
+SELECT * FROM device LIMIT 1;
+
+insert:
+INSERT INTO device (id, connection_id, private_key, public_key)
+VALUES (?, ?, ?, ?);
+
+deleteAll:
+DELETE FROM device;
