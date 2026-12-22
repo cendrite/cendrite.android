@@ -1,0 +1,18 @@
+get:
+SELECT * FROM group_record WHERE group_id = ?;
+
+getByLifecycle:
+SELECT * FROM group_record WHERE lifecycle = ?;
+
+getIds:
+SELECT group_id FROM group_record;
+
+save:
+INSERT OR REPLACE INTO group_record (group_id, lifecycle, version, head_hash, epoch, archived, published_devices_hash, pending_start, membership_warning, privilege)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+setMembershipWarning:
+UPDATE group_record SET membership_warning = ? WHERE group_id = ?;
+
+deleteAll:
+DELETE FROM group_record;

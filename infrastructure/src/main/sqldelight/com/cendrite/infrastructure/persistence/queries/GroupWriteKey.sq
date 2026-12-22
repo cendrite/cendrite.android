@@ -1,0 +1,12 @@
+get:
+SELECT * FROM group_write_key WHERE group_id = ?;
+
+save:
+INSERT OR REPLACE INTO group_write_key (group_id, public_key, private_key, is_invite)
+VALUES (?, ?, ?, ?);
+
+deleteByGroupId:
+DELETE FROM group_write_key WHERE group_id = ?;
+
+deleteAll:
+DELETE FROM group_write_key;

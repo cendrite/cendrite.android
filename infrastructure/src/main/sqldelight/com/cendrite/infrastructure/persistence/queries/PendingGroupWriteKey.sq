@@ -1,0 +1,12 @@
+get:
+SELECT * FROM pending_group_write_key WHERE group_id = ?;
+
+save:
+INSERT OR REPLACE INTO pending_group_write_key (group_id, public_key, private_key)
+VALUES (?, ?, ?);
+
+deleteByGroupId:
+DELETE FROM pending_group_write_key WHERE group_id = ?;
+
+deleteAll:
+DELETE FROM pending_group_write_key;
