@@ -1,0 +1,9 @@
+get:
+SELECT * FROM identity_keys LIMIT 1;
+
+save:
+INSERT OR REPLACE INTO identity_keys (id, registration_id, identity_key_public, identity_key_private)
+VALUES (?, ?, ?, ?);
+
+deleteAll:
+DELETE FROM identity_keys;

@@ -6,10 +6,12 @@ import com.cendrite.application.contracts.repositories.IEventRepository
 import com.cendrite.application.contracts.repositories.IUserRepository
 import com.cendrite.infrastructure.interfaces.IInboxRepository
 import com.cendrite.infrastructure.interfaces.IOutboxRepository
+import com.cendrite.infrastructure.interfaces.IProtocolStore
 import com.cendrite.infrastructure.persistence.repositories.ChatStore
 import com.cendrite.infrastructure.persistence.repositories.DeviceRepository
 import com.cendrite.infrastructure.persistence.repositories.EventRepository
 import com.cendrite.infrastructure.persistence.repositories.InboxRepository
+import com.cendrite.infrastructure.persistence.repositories.ProtocolStore
 import com.cendrite.infrastructure.persistence.repositories.UserRepository
 import dagger.Binds
 import dagger.Module
@@ -36,4 +38,7 @@ internal interface RepositoryModule {
 
     @Binds
     fun bindInboxRepository(repository: InboxRepository): IInboxRepository
+
+    @Binds
+    fun bindProtocolStore(store: ProtocolStore): IProtocolStore
 }

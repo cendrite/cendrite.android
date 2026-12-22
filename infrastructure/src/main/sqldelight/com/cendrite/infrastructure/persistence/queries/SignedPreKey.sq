@@ -1,0 +1,9 @@
+get:
+SELECT * FROM signed_pre_key WHERE key_id = ?;
+
+save:
+INSERT OR REPLACE INTO signed_pre_key (key_id, public_key, private_key, signature, created_at)
+VALUES (?, ?, ?, ?, ?);
+
+deleteAll:
+DELETE FROM signed_pre_key;

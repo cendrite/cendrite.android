@@ -1,0 +1,12 @@
+get:
+SELECT * FROM identity_cache WHERE encoded_address = ?;
+
+getUntrusted:
+SELECT * FROM identity_cache WHERE trusted = 0;
+
+save:
+INSERT OR REPLACE INTO identity_cache (encoded_address, identity_key_public, trusted, timestamp)
+VALUES (?, ?, ?, ?);
+
+deleteAll:
+DELETE FROM identity_cache;
