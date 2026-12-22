@@ -2,9 +2,14 @@ package com.cendrite.infrastructure.di
 
 import com.cendrite.application.contracts.repositories.IChatStore
 import com.cendrite.application.contracts.repositories.IDeviceRepository
+import com.cendrite.application.contracts.repositories.IEventRepository
 import com.cendrite.application.contracts.repositories.IUserRepository
+import com.cendrite.infrastructure.interfaces.IInboxRepository
+import com.cendrite.infrastructure.interfaces.IOutboxRepository
 import com.cendrite.infrastructure.persistence.repositories.ChatStore
 import com.cendrite.infrastructure.persistence.repositories.DeviceRepository
+import com.cendrite.infrastructure.persistence.repositories.EventRepository
+import com.cendrite.infrastructure.persistence.repositories.InboxRepository
 import com.cendrite.infrastructure.persistence.repositories.UserRepository
 import dagger.Binds
 import dagger.Module
@@ -22,4 +27,13 @@ internal interface RepositoryModule {
 
     @Binds
     fun bindChatStore(store: ChatStore): IChatStore
+
+    @Binds
+    fun bindEventRepository(repository: EventRepository): IEventRepository
+
+    @Binds
+    fun bindOutboxRepository(repository: EventRepository): IOutboxRepository
+
+    @Binds
+    fun bindInboxRepository(repository: InboxRepository): IInboxRepository
 }

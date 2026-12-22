@@ -37,6 +37,7 @@ dependencies {
     implementation(libs.androidx.sqlite)
     implementation(libs.hilt.android)
     implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.kotlinx.serialization.json)
     implementation(libs.sqlcipher.android)
     implementation(libs.sqldelight.android.driver)
     ksp(libs.hilt.compiler)

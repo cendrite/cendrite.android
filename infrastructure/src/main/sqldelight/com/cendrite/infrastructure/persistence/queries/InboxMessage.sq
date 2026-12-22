@@ -1,0 +1,21 @@
+getNext:
+SELECT * FROM inbox_message WHERE next_attempt_at <= ? ORDER BY sequence LIMIT 1;
+
+insert:
+INSERT OR IGNORE INTO inbox_message (message_id, sender_id, content, is_decrypted, received_at, next_attempt_at, attempts, group_id)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+saveDecryptedContent:
+UPDATE inbox_message SET content = ?, is_decrypted = 1 WHERE sequence = ?;
+
+scheduleRetry:
+UPDATE inbox_message SET next_attempt_at = ?, group_id = ?, attempts = attempts + 1 WHERE sequence = ?;
+
+makeReady:
+UPDATE inbox_message SET next_attempt_at = :now WHERE group_id = :groupId AND next_attempt_at > :now;
+
+delete:
+DELETE FROM inbox_message WHERE sequence = ?;
+
+deleteAll:
+DELETE FROM inbox_message;

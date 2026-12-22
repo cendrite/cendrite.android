@@ -1,0 +1,24 @@
+getById:
+SELECT * FROM outbox_event WHERE id = ?;
+
+getUnprocessed:
+SELECT * FROM outbox_event
+WHERE type = ? AND processed_on IS NULL
+ORDER BY occurred_on, rowid
+LIMIT ?;
+
+getAll:
+SELECT * FROM outbox_event;
+
+save:
+INSERT OR REPLACE INTO outbox_event (id, type, content, occurred_on)
+VALUES (?, ?, ?, ?);
+
+markAsFailed:
+UPDATE outbox_event SET error = ?, processed_on = ? WHERE id = ?;
+
+delete:
+DELETE FROM outbox_event WHERE id = ?;
+
+deleteAll:
+DELETE FROM outbox_event;
