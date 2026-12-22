@@ -1,5 +1,6 @@
 package com.cendrite.infrastructure.crypto
 
+import cash.z.ecc.android.bip39.Mnemonics
 import cash.z.ecc.android.bip39.Mnemonics.MnemonicCode
 import cash.z.ecc.android.bip39.Mnemonics.WordCount
 import com.cendrite.application.contracts.services.AccountKeyPair
@@ -8,10 +9,13 @@ import org.bouncycastle.crypto.digests.SHA256Digest
 import org.bouncycastle.crypto.generators.HKDFBytesGenerator
 import org.bouncycastle.crypto.params.HKDFParameters
 import java.util.Base64
+import java.util.Locale
 import javax.inject.Inject
 
 internal class AccountKey @Inject constructor() : IAccountKey {
     override fun generateRecoveryPhrase(): List<String> = MnemonicCode(WordCount.COUNT_12).use { it.toList() }
+
+    override fun getRecoveryWordlist(): List<String> = Mnemonics.getCachedWords(Locale.ENGLISH.language)
 
     override fun isValidRecoveryPhrase(words: List<String>): Boolean =
         runCatching { toEntropy(words).fill(0) }.isSuccess

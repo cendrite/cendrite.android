@@ -3,6 +3,8 @@ package com.cendrite.application.contracts.services
 interface IAccountKey {
     fun generateRecoveryPhrase(): List<String>
 
+    fun getRecoveryWordlist(): List<String>
+
     fun isValidRecoveryPhrase(words: List<String>): Boolean
 
     fun deriveAccountKey(words: List<String>): AccountKeyPair

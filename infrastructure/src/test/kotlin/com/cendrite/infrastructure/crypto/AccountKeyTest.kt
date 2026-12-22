@@ -22,6 +22,15 @@ class AccountKeyTest {
     }
 
     @Test
+    fun `uses the BIP39 word list`() {
+        val words = accountKey.getRecoveryWordlist()
+
+        assertEquals(2048, words.toSet().size)
+        assertEquals("abandon", words.first())
+        assertEquals("zoo", words.last())
+    }
+
+    @Test
     fun `accepts and rejects the same phrases as desktop`() {
         assertTrue(accountKey.isValidRecoveryPhrase(phrase))
         assertTrue(accountKey.isValidRecoveryPhrase(List(23) { "abandon" } + "art"))

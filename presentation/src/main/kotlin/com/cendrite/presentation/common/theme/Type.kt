@@ -6,6 +6,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import com.cendrite.presentation.R
 
 @OptIn(ExperimentalTextApi::class)
@@ -23,13 +24,13 @@ internal val Typography = Typography(
     headlineLarge = base.headlineLarge.copy(fontFamily = Inter),
     headlineMedium = base.headlineMedium.copy(fontFamily = Inter),
     headlineSmall = base.headlineSmall.copy(fontFamily = Inter),
-    titleLarge = base.titleLarge.copy(fontFamily = Inter),
-    titleMedium = base.titleMedium.copy(fontFamily = Inter),
-    titleSmall = base.titleSmall.copy(fontFamily = Inter),
-    bodyLarge = base.bodyLarge.copy(fontFamily = Inter),
-    bodyMedium = base.bodyMedium.copy(fontFamily = Inter),
-    bodySmall = base.bodySmall.copy(fontFamily = Inter),
-    labelLarge = base.labelLarge.copy(fontFamily = Inter),
-    labelMedium = base.labelMedium.copy(fontFamily = Inter),
-    labelSmall = base.labelSmall.copy(fontFamily = Inter),
+    titleLarge = base.titleLarge.copy(fontFamily = Inter, letterSpacing = 0.sp),
+    titleMedium = base.titleMedium.copy(fontFamily = Inter, letterSpacing = 0.sp),
+    titleSmall = base.titleSmall.copy(fontFamily = Inter, letterSpacing = 0.sp),
+    bodyLarge = base.bodyLarge.copy(fontFamily = Inter, letterSpacing = 0.sp),
+    bodyMedium = base.bodyMedium.copy(fontFamily = Inter, letterSpacing = 0.sp),
+    bodySmall = base.bodySmall.copy(fontFamily = Inter, letterSpacing = 0.sp),
+    labelLarge = base.labelLarge.copy(fontFamily = Inter, letterSpacing = 0.sp),
+    labelMedium = base.labelMedium.copy(fontFamily = Inter, letterSpacing = 0.sp),
+    labelSmall = base.labelSmall.copy(fontFamily = Inter, letterSpacing = 0.sp),
 )
