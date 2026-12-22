@@ -51,6 +51,7 @@ dependencies {
     implementation(project(":application"))
     implementation(libs.androidx.sqlite)
     implementation(libs.bip39)
+    implementation(libs.bouncycastle)
     implementation(libs.hilt.android)
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.rx3)
