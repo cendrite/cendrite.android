@@ -5,4 +5,5 @@ internal object Urls {
 
     const val AUTH = "${CONDUIT}identity/"
     const val KEYSTORE = "${CONDUIT}keys/"
+    const val RELAY = "https://chatserver.xhykl49jkg.org/"
 }
