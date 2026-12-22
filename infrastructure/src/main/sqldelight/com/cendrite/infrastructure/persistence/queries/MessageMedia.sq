@@ -1,0 +1,15 @@
+getByMessageId:
+SELECT * FROM message_media WHERE message_id = ? ORDER BY rowid;
+
+getIdsByChatId:
+SELECT message_media.id
+FROM message_media
+INNER JOIN message ON message.id = message_media.message_id
+WHERE message.chat_id = ?;
+
+insert:
+INSERT INTO message_media (id, message_id, type)
+VALUES (?, ?, ?);
+
+deleteByMessageId:
+DELETE FROM message_media WHERE message_id = ?;

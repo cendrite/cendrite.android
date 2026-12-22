@@ -1,0 +1,50 @@
+import kotlin.Boolean;
+
+CREATE TABLE chat (
+    id TEXT NOT NULL PRIMARY KEY,
+    group_name TEXT,
+    message_ttl INTEGER,
+    muted INTEGER AS Boolean NOT NULL,
+    mute_timer INTEGER,
+    listed INTEGER AS Boolean NOT NULL
+);
+
+CREATE TABLE chat_member (
+    id TEXT NOT NULL PRIMARY KEY,
+    chat_id TEXT NOT NULL REFERENCES chat(id) ON DELETE CASCADE,
+    privilege INTEGER NOT NULL,
+    user_tag TEXT NOT NULL,
+    display_name TEXT NOT NULL,
+    avatar_key TEXT
+);
+
+CREATE INDEX idx_chat_member_chat_id ON chat_member(chat_id);
+
+CREATE TABLE chat_member_connection_id (
+    member_id TEXT NOT NULL REFERENCES chat_member(id) ON DELETE CASCADE,
+    connection_id TEXT NOT NULL,
+    PRIMARY KEY (member_id, connection_id)
+);
+
+CREATE TABLE message (
+    id TEXT NOT NULL PRIMARY KEY,
+    chat_id TEXT NOT NULL REFERENCES chat(id) ON DELETE CASCADE,
+    message_token TEXT,
+    sender_id TEXT NOT NULL,
+    sender_name TEXT,
+    content TEXT NOT NULL,
+    delivery_status INTEGER NOT NULL,
+    timestamp INTEGER NOT NULL
+);
+
+CREATE INDEX idx_message_chat_id_timestamp ON message(chat_id, timestamp);
+
+CREATE INDEX idx_message_delivery_status_timestamp ON message(delivery_status, timestamp);
+
+CREATE TABLE message_media (
+    id TEXT NOT NULL PRIMARY KEY,
+    message_id TEXT NOT NULL REFERENCES message(id) ON DELETE CASCADE,
+    type TEXT NOT NULL
+);
+
+CREATE INDEX idx_message_media_message_id ON message_media(message_id);

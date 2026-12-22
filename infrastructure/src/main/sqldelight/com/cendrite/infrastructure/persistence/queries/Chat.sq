@@ -1,0 +1,33 @@
+get:
+SELECT * FROM chat WHERE id = ?;
+
+getListed:
+SELECT chat.*
+FROM chat
+LEFT JOIN message ON message.chat_id = chat.id
+WHERE chat.listed = 1
+GROUP BY chat.id
+ORDER BY MAX(message.timestamp) DESC
+LIMIT ?;
+
+save:
+INSERT INTO chat (id, group_name, message_ttl, muted, mute_timer, listed)
+VALUES (?, ?, ?, ?, ?, ?)
+ON CONFLICT (id) DO UPDATE SET
+    group_name = excluded.group_name,
+    message_ttl = excluded.message_ttl,
+    muted = excluded.muted,
+    mute_timer = excluded.mute_timer,
+    listed = excluded.listed;
+
+setGroupName:
+UPDATE chat SET group_name = ? WHERE id = ?;
+
+markListed:
+UPDATE chat SET listed = 1 WHERE id = ?;
+
+delete:
+DELETE FROM chat WHERE id = ?;
+
+deleteAll:
+DELETE FROM chat;
