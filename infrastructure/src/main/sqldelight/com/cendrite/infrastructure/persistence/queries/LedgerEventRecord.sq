@@ -1,0 +1,21 @@
+getFrom:
+SELECT * FROM ledger_event_record WHERE group_id = ? AND version >= ? ORDER BY version;
+
+getLastVersion:
+SELECT version FROM ledger_event_record WHERE group_id = ? ORDER BY version DESC LIMIT 1;
+
+save:
+INSERT OR REPLACE INTO ledger_event_record (group_id, version, previous_hash, payload, write_key_public, signature, hash, keys_added, invites_added, keys_removed, roles_changed, status, reject_reason, verified_author)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+setStatus:
+UPDATE ledger_event_record SET status = ?, reject_reason = ? WHERE group_id = ? AND version = ?;
+
+setVerifiedAuthor:
+UPDATE ledger_event_record SET verified_author = ? WHERE group_id = ? AND version = ?;
+
+deleteByGroupId:
+DELETE FROM ledger_event_record WHERE group_id = ?;
+
+deleteAll:
+DELETE FROM ledger_event_record;

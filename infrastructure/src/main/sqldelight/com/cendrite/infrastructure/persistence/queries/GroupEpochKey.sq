@@ -1,0 +1,15 @@
+get:
+SELECT * FROM group_epoch_key WHERE group_id = ? AND epoch = ?;
+
+getByGroupId:
+SELECT * FROM group_epoch_key WHERE group_id = ? ORDER BY epoch;
+
+save:
+INSERT OR REPLACE INTO group_epoch_key (group_id, epoch, key)
+VALUES (?, ?, ?);
+
+deleteByGroupId:
+DELETE FROM group_epoch_key WHERE group_id = ?;
+
+deleteAll:
+DELETE FROM group_epoch_key;

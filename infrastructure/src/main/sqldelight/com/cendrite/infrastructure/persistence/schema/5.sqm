@@ -1,0 +1,52 @@
+import kotlin.Boolean;
+
+CREATE TABLE group_record (
+    group_id TEXT NOT NULL PRIMARY KEY,
+    lifecycle INTEGER NOT NULL,
+    version INTEGER NOT NULL,
+    head_hash BLOB NOT NULL,
+    epoch INTEGER NOT NULL,
+    archived INTEGER AS Boolean NOT NULL,
+    published_devices_hash TEXT,
+    pending_start TEXT,
+    membership_warning INTEGER,
+    privilege INTEGER NOT NULL
+);
+
+CREATE TABLE group_write_key (
+    group_id TEXT NOT NULL PRIMARY KEY,
+    public_key BLOB NOT NULL,
+    private_key BLOB NOT NULL,
+    is_invite INTEGER AS Boolean NOT NULL
+);
+
+CREATE TABLE pending_group_write_key (
+    group_id TEXT NOT NULL PRIMARY KEY,
+    public_key BLOB NOT NULL,
+    private_key BLOB NOT NULL
+);
+
+CREATE TABLE group_epoch_key (
+    group_id TEXT NOT NULL,
+    epoch INTEGER NOT NULL,
+    key BLOB NOT NULL,
+    PRIMARY KEY (group_id, epoch)
+);
+
+CREATE TABLE ledger_event_record (
+    group_id TEXT NOT NULL,
+    version INTEGER NOT NULL,
+    previous_hash BLOB NOT NULL,
+    payload BLOB NOT NULL,
+    write_key_public BLOB NOT NULL,
+    signature BLOB NOT NULL,
+    hash BLOB NOT NULL,
+    keys_added TEXT NOT NULL,
+    invites_added TEXT NOT NULL,
+    keys_removed TEXT NOT NULL,
+    roles_changed TEXT NOT NULL,
+    status INTEGER NOT NULL,
+    reject_reason TEXT,
+    verified_author TEXT,
+    PRIMARY KEY (group_id, version)
+);
