@@ -1,0 +1,9 @@
+getByUserId:
+SELECT * FROM user_connection_id WHERE user_id = ? ORDER BY rowid;
+
+insert:
+INSERT INTO user_connection_id (connection_id, user_id)
+VALUES (?, ?);
+
+deleteByUserId:
+DELETE FROM user_connection_id WHERE user_id = ?;
