@@ -1,0 +1,45 @@
+import kotlin.Boolean;
+
+CREATE TABLE identity_keys (
+    id INTEGER NOT NULL PRIMARY KEY,
+    registration_id INTEGER NOT NULL UNIQUE,
+    identity_key_public BLOB NOT NULL,
+    identity_key_private BLOB NOT NULL
+);
+
+CREATE TABLE signed_pre_key (
+    key_id INTEGER NOT NULL PRIMARY KEY,
+    public_key BLOB NOT NULL,
+    private_key BLOB NOT NULL,
+    signature BLOB NOT NULL,
+    created_at INTEGER NOT NULL
+);
+
+CREATE TABLE ec_pre_key (
+    id INTEGER NOT NULL PRIMARY KEY,
+    public_key BLOB NOT NULL,
+    private_key BLOB NOT NULL
+);
+
+CREATE TABLE kyber_pre_key (
+    id INTEGER NOT NULL PRIMARY KEY,
+    record BLOB NOT NULL
+);
+
+CREATE TABLE session_record (
+    encoded_address TEXT NOT NULL PRIMARY KEY,
+    record BLOB NOT NULL
+);
+
+CREATE TABLE identity_cache (
+    encoded_address TEXT NOT NULL PRIMARY KEY,
+    identity_key_public BLOB NOT NULL,
+    trusted INTEGER AS Boolean NOT NULL,
+    timestamp INTEGER NOT NULL
+);
+
+CREATE TABLE pinned_account_key (
+    user_tag TEXT NOT NULL PRIMARY KEY,
+    account_public_key TEXT NOT NULL,
+    timestamp INTEGER NOT NULL
+);

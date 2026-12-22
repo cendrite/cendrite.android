@@ -1,0 +1,9 @@
+get:
+SELECT * FROM kyber_pre_key WHERE id = ?;
+
+save:
+INSERT OR REPLACE INTO kyber_pre_key (id, record)
+VALUES (?, ?);
+
+deleteAll:
+DELETE FROM kyber_pre_key;

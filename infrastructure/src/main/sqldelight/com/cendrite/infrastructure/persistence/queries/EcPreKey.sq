@@ -1,0 +1,15 @@
+get:
+SELECT * FROM ec_pre_key WHERE id = ?;
+
+getMaxId:
+SELECT MAX(id) FROM ec_pre_key;
+
+save:
+INSERT OR REPLACE INTO ec_pre_key (id, public_key, private_key)
+VALUES (?, ?, ?);
+
+delete:
+DELETE FROM ec_pre_key WHERE id = ?;
+
+deleteAll:
+DELETE FROM ec_pre_key;

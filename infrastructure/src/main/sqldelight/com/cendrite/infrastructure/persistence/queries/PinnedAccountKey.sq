@@ -1,0 +1,9 @@
+get:
+SELECT * FROM pinned_account_key WHERE user_tag = ?;
+
+save:
+INSERT OR REPLACE INTO pinned_account_key (user_tag, account_public_key, timestamp)
+VALUES (?, ?, ?);
+
+deleteAll:
+DELETE FROM pinned_account_key;

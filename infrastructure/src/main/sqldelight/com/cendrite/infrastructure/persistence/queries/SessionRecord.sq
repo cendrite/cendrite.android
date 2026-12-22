@@ -1,0 +1,9 @@
+get:
+SELECT * FROM session_record WHERE encoded_address = ?;
+
+save:
+INSERT OR REPLACE INTO session_record (encoded_address, record)
+VALUES (?, ?);
+
+deleteAll:
+DELETE FROM session_record;
