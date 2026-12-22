@@ -1,7 +1,10 @@
 package com.cendrite.application.contracts.providers
 
+import kotlinx.serialization.Contextual
+import kotlinx.serialization.Serializable
 import java.time.Instant
 
+@Serializable
 class CreatePreKeyBundleRequest(
     val accessKey: String,
     val identityKey: String,
@@ -9,7 +12,7 @@ class CreatePreKeyBundleRequest(
     val signedPreKeyId: Long,
     val signedPreKeyPublic: String,
     val signedPreKeySignature: String,
-    val signedPreKeyTimestamp: Instant,
+    @Contextual val signedPreKeyTimestamp: Instant,
     val preKeys: List<PublicPreKey>,
     val kyberPreKeyId: Long,
     val kyberPreKeyPublic: String,
