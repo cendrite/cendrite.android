@@ -23,4 +23,9 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "cendrite"
+
+include(":domain")
+include(":application")
+include(":infrastructure")
+include(":presentation")
 include(":app")
